@@ -1,7 +1,7 @@
 **Welcome to the SpicePy wiki!**
 
 # basic example
-Let us consider the network described by the file *neltlist.net* including the following lines:
+Let us consider the network described by the file *network.net* including the following lines:
 ```
 R2 1 2 5
 R1 1 3 10
