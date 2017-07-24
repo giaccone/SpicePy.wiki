@@ -47,3 +47,6 @@ v(V2) =    15.0000 V    i(V2) =    -3.6250 A
 v(I1) =     8.1250 V    i(I1) =     2.0000 A
 ==============================================
 ```
+<p align="center">
+(Please note that the output is reordered: resistors, voltage sources and then current sources.)
+</p>
