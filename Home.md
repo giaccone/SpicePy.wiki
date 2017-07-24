@@ -1,14 +1,13 @@
 **Welcome to the SpicePy wiki!**
 
 # Basic example
-Let us consider the network in the following figure:
-<center>
-<img src="./img/circ.png" width="250">
-</center>
+Let us consider the network in the following figure,
 
+<p align="center">
+<img src="./img/circ.png" width="350">
+</p>
 
-
-It is described by the file *network.net* including the following lines:
+it is described by the file *network.net* including the following lines:
 ```
 R2 1 2 5
 R1 1 3 10
@@ -17,8 +16,11 @@ V1 3 0 5
 I1 2 1 2
 R3 1 0 2
 ```
+<p align="center">
+(Elements are intentionally included without a fixed order.)
+</p>
 
-one can solve it executing the following script:
+The network can be solved executing the following python script:
 ```python
 # import modules
 import netlist as ntl
