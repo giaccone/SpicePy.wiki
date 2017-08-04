@@ -29,9 +29,9 @@ import netpost as pst
 import netprint as prn
 
 net = ntl.Network('network.net')    # load network from netlist
-x = dc_solve(net)                   # solution
-vb = pst.branch_voltage(net)        # compute branch voltages
-ib = pst.branch_current(net)        # compute branch currents
+dc_solve(net)                       # solution
+pst.branch_voltage(net)             # compute branch voltages
+pst.branch_current(net)             # compute branch currents
 
 prn.print_branch_quantity(net)      # print results
 ```
