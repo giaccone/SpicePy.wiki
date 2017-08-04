@@ -24,14 +24,16 @@ The network can be solved executing the following python script:
 ```python
 # import modules
 import netlist as ntl
-import print_util as putl
+from netsolve import dc_solve
+import netpost as pst
+import netprint as prn
 
 net = ntl.Network('network.net')    # load network from netlist
-net.dc_solve()                      # solution
-net.branch_voltage()                # compute branch voltages
-net.branch_current()                # compute branch currents
+x = dc_solve(net)                   # solution
+vb = pst.branch_voltage(net)        # compute branch voltages
+ib = pst.branch_current(net)        # compute branch currents
 
-putl.print_branch_quantity(net)     # print results
+prn.print_branch_quantity(net)      # print results
 ```
 
 On the terminal/shell the following result is obtained:
