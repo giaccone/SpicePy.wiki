@@ -1,5 +1,9 @@
 **Welcome to the SpicePy wiki!**
 
+<p align="center">
+The following text refer to an older development version. It is planned an update, as soon as I have time :)
+</p>
+
 # Basic example
 Let us consider the network in the following figure,
 
