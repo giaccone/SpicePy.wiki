@@ -87,3 +87,5 @@ prn.print_branch_voltage(net)		# print all branch voltages
 prn.print_branch_current(net)		# print all branch currents
 prn.print_branch_quantity(net)		# print both voltages and currents
 ```
+
+More details can be found in the [examples](https://github.com/giaccone/SpicePy/wiki/Examples) page.
