@@ -68,16 +68,16 @@ Since all information about the circuit and the problem type are included in the
 The following modules have to be imported.
 
 ```python
-import netlist as ntl				# module to read the netlist
+import netlist as ntl			# module to read the netlist
 from netsolve import net_solve		# module to solve the circuit
-import netprint as prn				# modeule to print results
+import netprint as prn			# modeule to print results
 ```
 
 Given a netlist in the file `circuit.net`, the following code provides the circuit solution using the modified nodal analysis:
 
 ```python
 net = ntl.Network('circuit.net')	# read the netlist
-net_solve(net)						# compute the circuit solution
+net_solve(net)				# compute the circuit solution
 ```
 
 Branch quantities like voltages and currents can be obtained using the `netprint` module:
