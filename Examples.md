@@ -28,7 +28,7 @@ The network can be solved executing the following python script:
 # import SciPy modules
 import netlist as ntl
 from netsolve import net_solve
-import netprint as prn 
+import netprint as prn
 
 # read netlist
 net = ntl.Network('network.net')
