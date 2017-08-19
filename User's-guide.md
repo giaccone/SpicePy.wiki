@@ -80,7 +80,14 @@ net = ntl.Network('circuit.net')	# read the netlist
 net_solve(net)				# compute the circuit solution
 ```
 
-Branch quantities like voltages and currents can be obtained using the `netprint` module:
+Branch quantities, voltages and currents, can be calculated using the methods of the python class Network:
+
+```python
+net.branch_voltage()	# compute branch voltages
+net.branch_current()	# compute branch currents
+```
+
+Branch quantities can be eventually printed `netprint` module:
 
 ```python
 prn.print_branch_voltage(net)		# print all branch voltages
