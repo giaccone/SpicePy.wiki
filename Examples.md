@@ -137,3 +137,92 @@ As a side note, one can verify the principle of power conservation multiplying t
 ```
 
 **Please note** that in SpicePy all two-terminals are analyzed using *passive sign convention*.
+
+## AC analysis
+
+Let us consider the network in the following figure,
+
+<p align="center">
+<img src="./img/ac_circ.png" width="400">
+</p>
+
+the *AC analysis* provides the solution at sinusoidal steady-state. Please note that the generators $V_1$ and $I_5$ are provided as phasors. Furthermore, the lower-right insets specifies the frequency $f=50~\mathrm{Hz}$.
+
+The circuit can be described by the file `network.net` including the following lines:
+
+```
+V1 1 0 10
+R1 2 1 2 
+R2 2 0 2 
+C3 2 3 200e-6
+R4 2 3 10
+I5 3 2 2 90
+L4 3 0 1e-3
+.ac lin 1 50 50
+```
+**Please note** for generators with zero phase, the phase value in the netlist can be omitted (as it happens for $\underline{V}_1$ in this example).
+
+
+The same code to solve the previous networks here provides on the terminal/shell the following result is obtained:
+
+```bash
+==============================================
+               branch quantities              
+==============================================
+v(R1) = -5.3242+1.5889j V
+i(R1) = -2.6621+0.7944j A
+----------------------------------------------
+v(R2) = 4.6758+1.5889j V
+i(R2) = 2.3379+0.7944j A
+----------------------------------------------
+v(R4) = 4.1766+1.4870j V
+i(R4) = 0.4177+0.1487j A
+----------------------------------------------
+v(L4) = 0.4992+0.1019j V
+i(L4) = 0.3242-1.5889j A
+----------------------------------------------
+v(C3) = 4.1766+1.4870j V
+i(C3) = -0.0934+0.2624j A
+----------------------------------------------
+v(V1) = 10.0000+0.0000j V
+i(V1) = -2.6621+0.7944j A
+----------------------------------------------
+v(I5) = -4.1766-1.4870j V
+i(I5) = 0.0000+2.0000j A
+----------------------------------------------
+```
+
+Results can be obtained in polar notation using an optional input in the print command as shown below:
+
+```python
+prn.print_branch_quantity(net, polar=True)
+```
+
+This command provides the following result:
+
+```bash
+==============================================
+               branch quantities              
+==============================================
+v(R1) =     5.5563 V <   163.3837°
+i(R1) =     2.7781 A <   163.3837°
+----------------------------------------------
+v(R2) =     4.9384 V <    18.7683°
+i(R2) =     2.4692 A <    18.7683°
+----------------------------------------------
+v(R4) =     4.4334 V <    19.5974°
+i(R4) =     0.4433 A <    19.5974°
+----------------------------------------------
+v(L4) =     0.5094 V <    11.5336°
+i(L4) =     1.6216 A <   -78.4664°
+----------------------------------------------
+v(C3) =     4.4334 V <    19.5974°
+i(C3) =     0.2786 A <   109.5974°
+----------------------------------------------
+v(V1) =    10.0000 V <     0.0000°
+i(V1) =     2.7781 A <   163.3837°
+----------------------------------------------
+v(I5) =     4.4334 V <  -160.4026°
+i(I5) =     2.0000 A <    90.0000°
+----------------------------------------------
+```
