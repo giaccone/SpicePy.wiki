@@ -1,5 +1,5 @@
-[User's guide](https://github.com/giaccone/SpicePy/wiki)
+## [Home](https://github.com/giaccone/SpicePy/wiki)
 
-[User's guide](https://github.com/giaccone/SpicePy/wiki/User's-guide)
+## [User's guide](https://github.com/giaccone/SpicePy/wiki/User's-guide)
 
-[Examples](https://github.com/giaccone/SpicePy/wiki/Examples)
+## [Examples](https://github.com/giaccone/SpicePy/wiki/Examples)
