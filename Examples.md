@@ -27,7 +27,6 @@ The network can be solved executing the following python code:
 # import SciPy modules
 import netlist as ntl
 from netsolve import net_solve
-import netprint as prn
 
 # read netlist
 net = ntl.Network('network.net')
@@ -40,7 +39,7 @@ net.branch_voltage()
 net.branch_current()
 
 # print results
-prn.print_branch_quantity(net)
+net.print()
 ```
 
 On the terminal/shell the following result is obtained:
@@ -195,7 +194,7 @@ i(I5) = 0.0000+2.0000j A
 Results can be obtained in polar notation using an optional input in the print command as shown below:
 
 ```python
-prn.print_branch_quantity(net, polar=True)
+net.print(polar=True)
 ```
 
 This command provides the following result:
