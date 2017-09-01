@@ -1,11 +1,9 @@
-# Introduction
-
 The SpicePy wiki provides the minimum information to use the code.
 
-## Netlist
+# Netlist
 SpicePy makes use of a *netlist* to describe the circuit. The notation used is very similar to the SPICE one. A netlist is a text file (common extensions are *.net* or *.cir*).
 
-### Components
+## Components
 In a netlist every component is defined as:
 
 ```
@@ -26,21 +24,21 @@ To give an example, a 5.6 ohm resistor caller `R3` connected between nodes 1 and
 R3  1  5  5.6
 ```
 
-### Analysis
+## Analysis
 The analysis is defined using standard SPICE simulation commands. The simulation command have to be included at the end (last line) of the netlist.
 Right now SpicePy supports only two kind of simulation:
 
 * *Operating point analysis*: used to solve direct current (DC) networks and also to compute the initial conditions of circuits including dynamic componets
 * *AC analysis*: used to solve AC network in frequency domanin
 
-#### Operating point analysis
+### Operating point analysis
 To perform an operating point analysis it is sufficient to add at the end of the netlist the following simulation command:
 
 ```
 .op
 ```
 
-#### AC analysis
+### AC analysis
 The AC analysis is defined by the following simulation command:
 
 ```
@@ -61,7 +59,7 @@ where:
 .ac  lin  1  f  f
 ```
 
-#### Transient analysis
+### Transient analysis
 
 The transient analysis is defined by the following simulation command:
 
