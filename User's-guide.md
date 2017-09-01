@@ -2,10 +2,10 @@
 
 The SpicePy wiki provides the minimum information to use the code.
 
-# Netlist
+## Netlist
 SpicePy makes use of a *netlist* to describe the circuit. The notation used is very similar to the SPICE one. A netlist is a text file (common extensions are *.net* or *.cir*).
 
-## Components
+### Components
 In a netlist every component is defined as:
 
 ```
@@ -26,21 +26,21 @@ To give an example, a 5.6 ohm resistor caller `R3` connected between nodes 1 and
 R3  1  5  5.6
 ```
 
-## Analysis
+### Analysis
 The analysis is defined using standard SPICE simulation commands. The simulation command have to be included at the end (last line) of the netlist.
 Right now SpicePy supports only two kind of simulation:
 
 * *Operating point analysis*: used to solve direct current (DC) networks and also to compute the initial conditions of circuits including dynamic componets
 * *AC analysis*: used to solve AC network in frequency domanin
 
-### Operating point analysis
+#### Operating point analysis
 To perform an operating point analysis it is sufficient to add at the end of the netlist the following simulation command:
 
 ```
 .op
 ```
 
-### AC analysis
+#### AC analysis
 The AC analysis is defined by the following simulation command:
 
 ```
@@ -49,7 +49,7 @@ The AC analysis is defined by the following simulation command:
 
 where:
 
-* `.ac` indicated the AC analysis
+* `.ac` indicates the AC analysis
 * `type` indicates how to create the frequency range. It can be:
 	* `lin` for a linear sweep with `n` points between frequencies `f1` and `f2 (> f1)`
 	* `dec` for a logarithmic sweep (by decades) with `n` points between frequencies `f1` and `f2 (> f1)`
@@ -60,6 +60,35 @@ where:
 ```
 .ac  lin  1  f  f
 ```
+
+#### Transient analysis
+
+The transient analysis is defined by the following simulation command:
+
+```
+.tran step  tend
+```
+
+where:
+
+* `.tran` indicates the transient analysis
+* `step` is the time step for numerical integration
+* `tend` set the final integration time (i.e. the transient is analyzed in the range 0 - tend)
+
+In transient analysis it is better to plot (rather than print) the results. Therefore, there is another command that must be included in the network to specify what to plot:
+
+```
+.plot v(<label><X>) ... i(<label><X>) ...
+```
+
+where:
+
+* `.plot` indicates the intention to plot something
+* `v(<label><X>)` means the voltage across the component `<label><X>` (same notation as in the component description)
+* `i(<label><X>)` means the current through the component `<label><X>` (same notation as in the component description)
+
+The user can specify as many variable as desired and it not required any specific order. In the final plot voltages are grouped in the same plot and separated by currents which are grouped in another plot. Voltages and currents appear in the plot according to the order defined by the user in the `.plot` command.
+
 
 # Circuit solution with SpicePy
 

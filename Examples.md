@@ -225,3 +225,128 @@ v(I5) =     4.4334 V <  -160.4026°
 i(I5) =     2.0000 A <    90.0000°
 ----------------------------------------------
 ```
+
+## Transient analysis
+
+### First order circuit
+
+Let us analyse the circuit with only one dynamic component shown below:
+
+<p align="center">
+<img src="./img/tran_1ord.png" width="400">
+</p>
+
+The circuit can be described by the file `network.net` including the following lines:
+
+```
+I1 0 1 8
+R1 1 0 5
+R2 1 2 5
+L1 2 0 2e-3
+.tran 1e-6 1.2e-3
+.plot v(L1) i(L1) v(R1) i(R1)
+```
+
+Some remarks before going ahed:
+
+* Since $L_1$  is declared without initial condition it will be automatically considered zero
+* `.tran 1e-6 1.2e-3` means that the transient is analyzed from zero to 1.2 millisecond with time step 1 microsecond
+* `.plot v(L1) i(L1) v(R1) i(R1)` will say to SpicePy that we want the plot of the voltage and current related to $L_1$ and $R1$
+
+The network can be solved executing the following python code:
+
+```python
+# import SciPy modules
+import netlist as ntl
+from netsolve import net_solve
+
+# read netlist
+net = ntl.Network('network.net')
+
+# compute the circuit solution
+net_solve(net)
+
+# plot results
+net.plot()
+```
+
+The last line of code provides the following plot:
+
+<p align="center">
+<img src="./img/tran_plot_1ord.png" width="400">
+</p>
+
+Let us now assume we want to consider an initial condition for the inductor equal to 8 A (this means no current in $R_1$ at t = 0 s). The netlist must be changed as given below:
+
+```
+I1 0 1 8
+R1 1 0 5
+R2 1 2 5
+L1 2 0 2e-3 ic=8
+.tran 1e-6 1.2e-3
+.plot v(L1) i(L1) v(R1) i(R1)
+```
+
+The same code presented above provides now the following result
+
+<p align="center">
+<img src="./img/tran_plot_1ord_IC.png" width="400">
+</p>
+
+
+
+### Second order circuit
+
+Let us analyse the RLC circuit supplied by a constant voltage generator through a switch (image below).
+
+<p align="center">
+<img src="./img/tran_2ord.png" width="400">
+</p>
+
+The circuit can be described by the file `network.net` including the following lines:
+
+```
+V1 1 0 10
+R1 1 2 10
+L1 2 3 1e-3
+C1 3 0 1e-6
+.tran 1e-6 1e-3
+.plot v(C1) v(L1) i(L1)
+```
+
+Some remarks before going ahed:
+
+* Since $L_1$ and $C_1$ are declared without initial condition it will be automatically considered zero
+* `.tran 1e-6 1e-3` means that the transient is analyzed from zero to 1 millisecond with time step 1 microsecond
+* `.plot v(C1) v(L1) i(L1)` will say to SpicePy that we want the plot of the voltage across $C_1$ and $L_1$ and the current in $L1$ (that is equal to the current in all the other components because of the series connection among them)
+
+The same code presented above for the 1st order circuit provides the following result:
+
+<p align="center">
+<img src="./img/tran_plot_2ord.png" width="400">
+</p>
+
+Let us now assume we want to consider an initial condition for the capacitor equal to - 10 V. The netlist must be changed as given below:
+
+```
+V1 1 0 10
+R1 1 2 10
+L1 2 3 1e-3
+C1 3 0 1e-6 ic=-10
+.tran 1e-6 1e-3
+.plot v(C1) v(L1) i(L1)
+```
+
+If it is desired to save the output on a png file setting also the dpi, the last line of code can be changed in this way:
+
+```python
+net.plot(to_file=True,filename='name_of_my_file.png',dpi_value=300)
+```
+
+In the case the following plot is also saved on the file `name_of_my_file.png`.
+
+<p align="center">
+<img src="./img/tran_plot_2ord_IC.png" width="400">
+</p>
+
+
