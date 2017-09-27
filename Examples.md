@@ -1,5 +1,7 @@
 # Learning by means of examples
 
+In this document one example for each type of analysis is given. Working codes of the presented examples are included in the SpicePy repo (folder demo). All those interested only in the examples can download them [here](https://github.com/giaccone/SpicePy/tree/master/demo).
+
 ## DC network
 Let us consider the network in the following figure,
 
