@@ -29,7 +29,7 @@ import netlist as ntl
 from netsolve import net_solve
 
 # read netlist
-net = ntl.Network('network.net')
+net = ntl.Network('dc_network.net')
 
 # compute the circuit solution
 net_solve(net)
@@ -37,6 +37,7 @@ net_solve(net)
 # compute branch quantities
 net.branch_voltage()
 net.branch_current()
+net.branch_power()
 
 # print results
 net.print()
@@ -46,25 +47,31 @@ On the terminal/shell the following result is obtained:
 
 ```bash
 ==============================================
-               branch quantities              
+               branch quantities
 ==============================================
 v(R1) =     1.8750 V
 i(R1) =     0.1875 A
+p(R1) =     0.3516 W
 ----------------------------------------------
 v(R2) =    -8.1250 V
 i(R2) =    -1.6250 A
+p(R2) =    13.2031 W
 ----------------------------------------------
 v(R3) =     6.8750 V
 i(R3) =     3.4375 A
+p(R3) =    23.6328 W
 ----------------------------------------------
 v(V1) =     5.0000 V
 i(V1) =     0.1875 A
+p(V1) =     0.9375 W
 ----------------------------------------------
 v(V2) =    15.0000 V
 i(V2) =    -3.6250 A
+p(V2) =   -54.3750 W
 ----------------------------------------------
 v(I1) =     8.1250 V
 i(I1) =     2.0000 A
+p(I1) =    16.2500 W
 ----------------------------------------------
 ```
 
@@ -102,38 +109,55 @@ The same code to solve the DC network here provides on the terminal/shell the fo
 
 ```bash
 ==============================================
-               branch quantities              
+               branch quantities
 ==============================================
 v(R1) =    -3.6364 V
 i(R1) =    -1.8182 A
+p(R1) =     6.6116 W
 ----------------------------------------------
 v(R2) =     6.3636 V
 i(R2) =     3.1818 A
+p(R2) =    20.2479 W
 ----------------------------------------------
 v(R4) =     6.3636 V
 i(R4) =     0.6364 A
+p(R4) =     4.0496 W
 ----------------------------------------------
 v(L4) =     0.0000 V
 i(L4) =    -1.3636 A
+p(L4) =    -0.0000 W
 ----------------------------------------------
 v(C3) =     6.3636 V
 i(C3) =     0.0000 A
+p(C3) =     0.0000 W
 ----------------------------------------------
 v(V1) =    10.0000 V
 i(V1) =    -1.8182 A
+p(V1) =   -18.1818 W
 ----------------------------------------------
 v(I5) =    -6.3636 V
 i(I5) =     2.0000 A
+p(I5) =   -12.7273 W
 ----------------------------------------------
 ```
 
-As a side note, one can verify the principle of power conservation multiplying the branch voltages (`net.vb`) with the branch currents (`net.ib`) in this way:
+As a side note, one can verify the principle of power conservation using the branch powers (`net.pb`) in this way:
 
 ```python
->>> power_sum = np.sum(net.vb * net.ib)
+>>> power_sum = np.sum(net.pb)	# 'np.sum' requires 'import numpy as np'
 >>> print(power_sum)
 0.0
 ```
+
+The above code is equivalent to:
+
+```python
+>>> power_sum = np.sum(net.vb * net.ib)	# 'np.sum' requires 'import numpy as np'
+>>> print(power_sum)
+0.0
+```
+
+
 
 **Please note** that in SpicePy all two-terminals are analyzed using *passive sign convention*.
 
@@ -166,28 +190,35 @@ The same code to solve the previous networks here provides on the terminal/shell
 
 ```bash
 ==============================================
-               branch quantities              
+               branch quantities
 ==============================================
 v(R1) = -5.3242+1.5889j V
 i(R1) = -2.6621+0.7944j A
+p(R1) = 15.4360+0.0000j W
 ----------------------------------------------
 v(R2) = 4.6758+1.5889j V
 i(R2) = 2.3379+0.7944j A
+p(R2) = 12.1937+0.0000j W
 ----------------------------------------------
 v(R4) = 4.1766+1.4870j V
 i(R4) = 0.4177+0.1487j A
+p(R4) = 1.9655+0.0000j W
 ----------------------------------------------
 v(L4) = 0.4992+0.1019j V
 i(L4) = 0.3242-1.5889j A
+p(L4) = 0.0000+0.8261j var
 ----------------------------------------------
 v(C3) = 4.1766+1.4870j V
 i(C3) = -0.0934+0.2624j A
+p(C3) = 0.0000-1.2350j var
 ----------------------------------------------
 v(V1) = 10.0000+0.0000j V
 i(V1) = -2.6621+0.7944j A
+p(V1) = -26.6211-7.9444j VA
 ----------------------------------------------
 v(I5) = -4.1766-1.4870j V
 i(I5) = 0.0000+2.0000j A
+p(I5) = -2.9740+8.3532j VA
 ----------------------------------------------
 ```
 
@@ -201,28 +232,35 @@ This command provides the following result:
 
 ```bash
 ==============================================
-               branch quantities              
+               branch quantities
 ==============================================
 v(R1) =     5.5563 V <   163.3837°
 i(R1) =     2.7781 A <   163.3837°
+p(R1) =    15.4360 W <     0.0000°
 ----------------------------------------------
 v(R2) =     4.9384 V <    18.7683°
 i(R2) =     2.4692 A <    18.7683°
+p(R2) =    12.1937 W <     0.0000°
 ----------------------------------------------
 v(R4) =     4.4334 V <    19.5974°
 i(R4) =     0.4433 A <    19.5974°
+p(R4) =     1.9655 W <     0.0000°
 ----------------------------------------------
 v(L4) =     0.5094 V <    11.5336°
 i(L4) =     1.6216 A <   -78.4664°
+p(L4) =     0.8261 var <    90.0000°
 ----------------------------------------------
 v(C3) =     4.4334 V <    19.5974°
 i(C3) =     0.2786 A <   109.5974°
+p(C3) =     1.2350 var <   -90.0000°
 ----------------------------------------------
 v(V1) =    10.0000 V <     0.0000°
 i(V1) =     2.7781 A <   163.3837°
+p(V1) =    27.7813 VA <  -163.3837°
 ----------------------------------------------
 v(I5) =     4.4334 V <  -160.4026°
 i(I5) =     2.0000 A <    90.0000°
+p(I5) =     8.8669 VA <   109.5974°
 ----------------------------------------------
 ```
 
@@ -311,14 +349,14 @@ R1 1 2 10
 L1 2 3 1e-3
 C1 3 0 1e-6
 .tran 1e-6 1e-3
-.plot v(C1) v(L1) i(L1)
+.plot v(C1) v(L1) i(L1) v(2) v(1,2)
 ```
 
 Some remarks before going ahed:
 
 * Since $L_1$ and $C_1$ are declared without initial condition it will be automatically considered zero
 * `.tran 1e-6 1e-3` means that the transient is analyzed from zero to 1 millisecond with time step 1 microsecond
-* `.plot v(C1) v(L1) i(L1)` will say to SpicePy that we want the plot of the voltage across $C_1$ and $L_1$ and the current in $L1$ (that is equal to the current in all the other components because of the series connection among them)
+* `.plot v(C1) v(L1) i(L1) v(2) v(1,2)` will say to SpicePy that we want the plot of the voltage across $C_1$ and $L_1$ and the current in $L1$ (that is equal to the current in all the other components because of the series connection among them). Furthermore `v(2)` is the voltage between node 2 and 0 and `v(1,2)` is the voltage between node 1 and 2.
 
 The same code presented above for the 1st order circuit provides the following result:
 
@@ -334,7 +372,7 @@ R1 1 2 10
 L1 2 3 1e-3
 C1 3 0 1e-6 ic=-10
 .tran 1e-6 1e-3
-.plot v(C1) v(L1) i(L1)
+.plot v(C1) v(L1) i(L1) v(2) v(1,2)
 ```
 
 If it is desired to save the output on a png file setting also the dpi, the last line of code can be changed in this way:
@@ -343,7 +381,7 @@ If it is desired to save the output on a png file setting also the dpi, the last
 net.plot(to_file=True,filename='name_of_my_file.png',dpi_value=300)
 ```
 
-In the case the following plot is also saved on the file `name_of_my_file.png`.
+In this case the following plot is also saved on the file `name_of_my_file.png`.
 
 <p align="center">
 <img src="./img/tran_plot_2ord_IC.png" width="400">
