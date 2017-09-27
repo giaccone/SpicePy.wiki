@@ -97,7 +97,6 @@ The following modules have to be imported.
 ```python
 import netlist as ntl			# module to read the netlist
 from netsolve import net_solve		# module to solve the circuit
-import netprint as prn			# modeule to print results
 ```
 
 Given a netlist in the file `circuit.net`, the following code provides the circuit solution using the modified nodal analysis:
@@ -107,19 +106,18 @@ net = ntl.Network('circuit.net')	# read the netlist
 net_solve(net)				# compute the circuit solution
 ```
 
-Branch quantities, voltages and currents, can be calculated using the methods of the python class Network:
+Branch quantities as voltages, currents and powers can be calculated using the methods of the python class Network:
 
 ```python
 net.branch_voltage()	# compute branch voltages
 net.branch_current()	# compute branch currents
+net.branch_power()	# compute branch powers
 ```
 
 Branch quantities can be eventually printed `netprint` module:
 
 ```python
-prn.print_branch_voltage(net)		# print all branch voltages
-prn.print_branch_current(net)		# print all branch currents
-prn.print_branch_quantity(net)		# print both voltages and currents
+net.print()
 ```
 
 More details can be found in the [examples](https://github.com/giaccone/SpicePy/wiki/Examples) page.
