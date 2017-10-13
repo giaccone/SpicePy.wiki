@@ -12,6 +12,7 @@ Let us consider the network in the following figure,
 it is described by the file `network.net` including the following lines:
 
 ```
+* Example of DC network
 R2 1 2 5 
 R1 1 3 10
 V2 2 0 15
@@ -31,7 +32,7 @@ import netlist as ntl
 from netsolve import net_solve
 
 # read netlist
-net = ntl.Network('dc_network.net')
+net = ntl.Network('network.net')
 
 # compute the circuit solution
 net_solve(net)
@@ -97,13 +98,14 @@ the *operating point analysis* provides the solution at steady-state. Since the 
 The circuit can be described by the file `network.net` including the following lines:
 
 ```
+* Example of operating point analysis
 V1 1 0 10
 R1 2 1 2 
 R2 2 0 2 
-C3 2 3 200e-6
+C3 2 3 200e-6 ; capacitors are considered as open circuits
 R4 2 3 10
 I5 3 2 2
-L4 3 0 1e-3
+L4 3 0 1e-3  ; capacitors are considered as short circuits
 .op
 ```
 
@@ -176,6 +178,7 @@ the *AC analysis* provides the solution at sinusoidal steady-state. Please note 
 The circuit can be described by the file `network.net` including the following lines:
 
 ```
+* Example of operating AC analysis
 V1 1 0 10
 R1 2 1 2 
 R2 2 0 2 
@@ -183,6 +186,8 @@ C3 2 3 200e-6
 R4 2 3 10
 I5 3 2 2 90
 L4 3 0 1e-3
+
+* At the moment only single-frequency analysis are supported
 .ac lin 1 50 50
 ```
 **Please note** for generators with zero phase, the phase value in the netlist can be omitted (as it happens for $\underline{V}_1$ in this example).
@@ -279,6 +284,7 @@ Let us analyse the circuit with only one dynamic component shown below:
 The circuit can be described by the file `network.net` including the following lines:
 
 ```
+* Example of operating transient analysis
 I1 0 1 8
 R1 1 0 5
 R2 1 2 5
@@ -319,10 +325,11 @@ The last line of code provides the following plot:
 Let us now assume we want to consider an initial condition for the inductor equal to 8 A (this means no current in $R_1$ at t = 0 s). The netlist must be changed as given below:
 
 ```
+* Example of operating transient analysis
 I1 0 1 8
 R1 1 0 5
 R2 1 2 5
-L1 2 0 2e-3 ic=8
+L1 2 0 2e-3 ic=8 ; inductors with initial condition
 .tran 1e-6 1.2e-3
 .plot v(L1) i(L1) v(R1) i(R1)
 ```
@@ -346,6 +353,7 @@ Let us analyse the RLC circuit supplied by a constant voltage generator through 
 The circuit can be described by the file `network.net` including the following lines:
 
 ```
+* Example of operating transient analysis
 V1 1 0 10
 R1 1 2 10
 L1 2 3 1e-3
@@ -369,10 +377,11 @@ The same code presented above for the 1st order circuit provides the following r
 Let us now assume we want to consider an initial condition for the capacitor equal to - 10 V. The netlist must be changed as given below:
 
 ```
+* Example of operating transient analysis
 V1 1 0 10
 R1 1 2 10
-L1 2 3 1e-3
-C1 3 0 1e-6 ic=-10
+L1 2 3 1e-3        ; no initial condition is equivalent to ic=0
+C1 3 0 1e-6 ic=-10 ; capacitor with initial condition
 .tran 1e-6 1e-3
 .plot v(C1) v(L1) i(L1) v(2) v(1,2)
 ```
