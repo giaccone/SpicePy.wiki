@@ -1,5 +1,7 @@
 [**Home**](https://github.com/giaccone/SpicePy/wiki)
 
-[**User's guide**](https://github.com/giaccone/SpicePy/wiki/User's-guide)
+1. [**User's guide**](https://github.com/giaccone/SpicePy/wiki/User's-guide)
+	* [Netlist](https://github.com/giaccone/SpicePy/wiki/User's-guide#netlist)
+	* [Circuiti solution](https://github.com/giaccone/SpicePy/wiki/User's-guide#circuit-solution-with-spicepy)
 
-[**Examples**](https://github.com/giaccone/SpicePy/wiki/Examples)
+2. [**Examples**](https://github.com/giaccone/SpicePy/wiki/Examples)

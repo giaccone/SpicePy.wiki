@@ -26,10 +26,11 @@ R3  1  5  5.6
 
 ## Analysis
 The analysis is defined using standard SPICE simulation commands. The simulation command have to be included at the end (last line) of the netlist.
-Right now SpicePy supports only two kind of simulation:
+Right now SpicePy supports three kind of simulation:
 
 * *Operating point analysis*: used to solve direct current (DC) networks and also to compute the initial conditions of circuits including dynamic componets
 * *AC analysis*: used to solve AC network in frequency domanin
+* *Transient analysis*: used to solve network in time domain
 
 ### Operating point analysis
 To perform an operating point analysis it is sufficient to add at the end of the netlist the following simulation command:
