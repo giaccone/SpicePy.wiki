@@ -1,5 +1,3 @@
-# Transient sources
-
 SpicePy handles the following transient sources:
 
 1. PWL: piecewise linear waveform
@@ -9,12 +7,12 @@ SpicePy handles the following transient sources:
 
 Each waveform can be associated to an independent voltage generator or an independent current generator.
 
-## PWL
+# PWL
 
 The PWL waveform can be defined using the following syntax:
 
 <p align="center">
-<code>pwl(T1 Val1 T2 Val2 &lt;T3 vVal3 T4 Val4 ...&gt;)</code>
+<code>pwl(T1 Val1 T2 Val2 &lt;T3 Val3 T4 Val4 ...&gt;)</code>
 </p>
 
 where:
@@ -35,7 +33,7 @@ defines the voltage between nodes 1 and 0 in the figure below.
 <img src="./img/pwl.png" width="350">
 </p>
 
-## EXP
+# PULSE
 
 The PULSE waveform can be defined using the following syntax:
 
@@ -71,7 +69,7 @@ defines the current from nodes 3 to 4 in the figure below.
 <img src="./img/pulse.png" width="350">
 </p>
 
-## SIN
+# SIN
 
 The SIN waveform can be defined using the following syntax:
 
@@ -104,7 +102,7 @@ defines the voltage between nodes A and B in the figure below.
 </p>
 
 
-## EXP
+# EXP
 
 The EXP waveform can be defined using the following syntax:
 
@@ -137,8 +135,3 @@ defines the current from nodes C to B in the figure below.
 <p align="center">
 <img src="./img/exp.png" width="350">
 </p>
-
-
-
-
-

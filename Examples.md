@@ -398,7 +398,7 @@ In this case the following plot is also saved on the file `name_of_my_file.png`.
 <img src="./img/tran_plot_2ord_IC.png" width="400">
 </p>
 
-### Variable input: `pulse`
+### Transient input: `pulse`
 
 Let us analyse the RL circuit supplied by a periodic square waveform (image below).
 
@@ -432,7 +432,7 @@ The same code presented above for the 1st order circuit provides the following r
 <img src="./img/tran_pulse_plot.png" width="400">
 </p>
 
-### Variable input: `sin`
+### Transient input: `sin`
 
 Let us analyse the RL circuit supplied by a sinusoidal waveform at 50 Hz (image below). The initial phase of the voltage (18°) is chosen to maximise the inrush current.
 
