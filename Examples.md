@@ -90,7 +90,7 @@ Let us consider the network in the following figure,
 <img src="./img/op_circ.png" width="400">
 </p>
 
-the *operating point analysis* provides the solution at steady-state. Since the generators $V_1$ and $I_5$ are time independent (i.e. constant), SpicePy solves the circuit considering:
+the *operating point analysis* provides the solution at steady-state. Since the generators `V1` and `I5` are time independent (i.e. constant), SpicePy solves the circuit considering:
 
 * inductors as short-circuits
 * capacitors as open-circuits
@@ -173,7 +173,7 @@ Let us consider the network in the following figure,
 <img src="./img/ac_circ.png" width="400">
 </p>
 
-the *AC analysis* provides the solution at sinusoidal steady-state. Please note that the generators $V_1$ and $I_5$ are provided as phasors. Furthermore, the lower-right insets specifies the frequency $f=50~\mathrm{Hz}$.
+the *AC analysis* provides the solution at sinusoidal steady-state. Please note that the generators `V1` and `I5` are provided as phasors. Furthermore, the lower-right insets specifies the frequency  `f = 50 Hz`.
 
 The circuit can be described by the file `network.net` including the following lines:
 
@@ -190,7 +190,7 @@ L4 3 0 1e-3
 * At the moment only single-frequency analysis are supported
 .ac lin 1 50 50
 ```
-**Please note** for generators with zero phase, the phase value in the netlist can be omitted (as it happens for $\underline{V}_1$ in this example).
+**Please note** for generators with zero phase, the phase value in the netlist can be omitted (as it happens for `V1` in this example).
 
 
 The same code to solve the previous networks here provides on the terminal/shell the following result is obtained:
@@ -295,9 +295,9 @@ L1 2 0 2e-3
 
 Some remarks before going ahed:
 
-* Since $L_1$  is declared without initial condition it will be automatically considered zero
+* Since `L1`  is declared without initial condition it will be automatically considered zero
 * `.tran 1e-6 1.2e-3` means that the transient is analyzed from zero to 1.2 millisecond with time step 1 microsecond
-* `.plot v(L1) i(L1) v(R1) i(R1)` will say to SpicePy that we want the plot of the voltage and current related to $L_1$ and $R1$
+* `.plot v(L1) i(L1) v(R1) i(R1)` will say to SpicePy that we want the plot of the voltage and current related to `L1` and `R1`
 
 The network can be solved executing the following python code:
 
@@ -322,7 +322,7 @@ The last line of code provides the following plot:
 <img src="./img/tran_plot_1ord.png" width="400">
 </p>
 
-Let us now assume we want to consider an initial condition for the inductor equal to 8 A (this means no current in $R_1$ at t = 0 s). The netlist must be changed as given below:
+Let us now assume we want to consider an initial condition for the inductor equal to 8 A (this means no current in `R1` at t = 0 s). The netlist must be changed as given below:
 
 ```
 * Example of operating transient analysis
@@ -364,9 +364,9 @@ C1 3 0 1e-6
 
 Some remarks before going ahed:
 
-* Since $L_1$ and $C_1$ are declared without initial condition it will be automatically considered zero
+* Since `L1` and `C1` are declared without initial condition it will be automatically considered zero
 * `.tran 1e-6 1e-3` means that the transient is analyzed from zero to 1 millisecond with time step 1 microsecond
-* `.plot v(C1) v(L1) i(L1) v(2) v(1,2)` will say to SpicePy that we want the plot of the voltage across $C_1$ and $L_1$ and the current in $L1$ (that is equal to the current in all the other components because of the series connection among them). Furthermore `v(2)` is the voltage between node 2 and 0 and `v(1,2)` is the voltage between node 1 and 2.
+* `.plot v(C1) v(L1) i(L1) v(2) v(1,2)` will say to SpicePy that we want the plot of the voltage across `C1` and `L1` and the current in `L1` (that is equal to the current in all the other components because of the series connection among them). Furthermore `v(2)` is the voltage between node 2 and 0 and `v(1,2)` is the voltage between node 1 and 2.
 
 The same code presented above for the 1st order circuit provides the following result:
 
@@ -397,5 +397,75 @@ In this case the following plot is also saved on the file `name_of_my_file.png`.
 <p align="center">
 <img src="./img/tran_plot_2ord_IC.png" width="400">
 </p>
+
+### Variable input: `pulse`
+
+Let us analyse the RL circuit supplied by a periodic square waveform (image below).
+
+<p align="center">
+<img src="./img/pulsed_wave.png" width="300">
+<img src="./img/tran_pulse_circ.png" width="400">
+</p>
+
+The circuit can be described by the file `network.net` including the following lines:
+
+```
+* Example of PULSE source
+I1 0 1 pulse(-5 5 0 1e-5 1e-5 2.5e-3 5e-3)
+R1 1 0 2
+L1 1 0 1e-3
+.tran 1e-5 15e-3
+.plot i(I1) i(L1)
+```
+
+Some remarks before going ahed:
+
+* `I1 0 1 pulse(-5 5 0 1e-5 1e-5 2.5e-3 5e-3)` is the square periodic waveform a(t) represented in the figure above
+* Since `L1`  is declared without initial condition it will be automatically considered zero
+* `.tran 1e-5 15e-3` means that the transient is analyzed from zero to 15 millisecond with time step 10 microsecond
+* `.plot i(I1) i(L1)` will say to SpicePy that we want the plot of source current `a(t)` and the current in `L1`.
+
+
+The same code presented above for the 1st order circuit provides the following result:
+
+<p align="center">
+<img src="./img/tran_pulse_plot.png" width="400">
+</p>
+
+### Variable input: `sin`
+
+Let us analyse the RL circuit supplied by a sinusoidal waveform at 50 Hz (image below). The initial phase of the voltage (18°) is chosen to maximise the inrush current.
+
+<p align="center">
+<img src="./img/tran_sin_circ.png" width="400">
+</p>
+
+The circuit can be described by the file `network.net` including the following lines:
+
+```
+* Example of SIN source
+V1 1 0 sin(0 325 50 0 0 -18)
+R1 1 2 25e-3
+L1 2 0 1e-3
+.tran 1e-4 600e-3
+.plot v(V1) i(L1)
+```
+
+Some remarks before going ahed:
+
+* `V1 1 0 sin(0 325 50 0 0 -18)` is the sine wave v(t) represented in the figure above
+* Since `L1`  is declared without initial condition it will be automatically considered zero
+* `.tran 1e-4 600e-3` means that the transient is analyzed from zero to 600 millisecond with time step 0.1 millisecond
+* `.plot v(V1) i(L1)` will say to SpicePy that we want the plot of source voltage `v(t)` and the current in `L1`.
+
+The same code presented above for the 1st order circuit provides the following result:
+
+<p align="center">
+<img src="./img/tran_sin_plot.png" width="400">
+</p>
+
+
+
+
 
 
