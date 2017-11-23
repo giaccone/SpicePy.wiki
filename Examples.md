@@ -398,7 +398,7 @@ In this case the following plot is also saved on the file `name_of_my_file.png`.
 <img src="./img/tran_plot_2ord_IC.png" width="400">
 </p>
 
-### Transient input: `PULSE`
+### Transient input: `PULSE` (RL)
 
 Let us analyse the RL circuit (image below) supplied by a periodic square waveform. For a complete description of the `PULSE` generator please refer to the [documentation](https://github.com/giaccone/SpicePy/wiki/Transient-sources).
 
@@ -420,7 +420,7 @@ L1 1 0 1e-3
 
 Some remarks before going ahed:
 
-* `I1 0 1 pulse(-5 5 0 1e-5 1e-5 2.5e-3 5e-3)` is the square periodic waveform a(t) represented in the figure above
+* `I1 0 1 pulse(-5 5 0 1e-5 1e-5 2.5e-3 5e-3)` is the square periodic waveform `a(t)` represented in the figure above
 * Since `L1`  is declared without initial condition it will be automatically considered zero
 * `.tran 1e-5 15e-3` means that the transient is analyzed from zero to 15 millisecond with time step 10 microsecond
 * `.plot i(I1) i(L1)` will say to SpicePy that we want the plot of source current `a(t)` and the current in `L1`.
@@ -432,9 +432,45 @@ The same code presented above for the 1st order circuit provides the following r
 <img src="./img/tran_pulse_plot.png" width="400">
 </p>
 
+### Transient input: `PULSE` (RLC)
+
+Let us analyse the RLC circuit (image below) supplied by a periodic square waveform. For a complete description of the `PULSE` generator please refer to the [documentation](https://github.com/giaccone/SpicePy/wiki/Transient-sources).
+
+<p align="center">
+<img src="./img/pulsed_wave2.png" width="300">
+<img src="./img/tran_pulse2_circ.png" width="400">
+</p>
+
+
+The circuit can be described by the file `network.net` including the following lines:
+
+```
+* Example of pulse source
+V1 A 0 pulse(-1 1 0 0.005e-6 0.005e-6 10e-6 20e-6)
+R1 A B 500e-3
+L1 B C 1e-6
+C1 C 0 25.33e-9
+.tran 0.005e-6 30e-6
+.plot v(A) v(C)
+```
+
+Some remarks before going ahed:
+
+* `V1 A 0 pulse(-1 1 0 0.005e-6 0.005e-6 10e-6 20e-6)` is the square periodic waveform `v(t)` represented in the figure above
+* Since `L1`  is declared without initial condition it will be automatically considered zero
+* `.tran 0.005e-6 30e-6` means that the transient is analyzed from zero to 30 microsecond with time step 5 nanosecond
+* `.plot v(A) v(C)` will say to SpicePy that we want the plot the potential at `A` and `C`. These potentials correspond to the source voltage and the voltage across the capacitor `C1`.
+
+
+The same code presented above for the 1st order circuit provides the following result:
+
+<p align="center">
+<img src="./img/tran_pulse2_plot.png" width="400">
+</p>
+
 ### Transient input: `SIN`
 
-Let us analyse the RL circuit (image below) supplied by a sinusoidal waveform at 50 Hz. For a complete description of the `PULSE` generator please refer to the [documentation](https://github.com/giaccone/SpicePy/wiki/Transient-sources). The initial phase of the voltage (18°) is chosen to maximise the inrush current.
+Let us analyse the RL circuit (image below) supplied by a sinusoidal waveform at 50 Hz. For a complete description of the `SIN` generator please refer to the [documentation](https://github.com/giaccone/SpicePy/wiki/Transient-sources).
 
 <p align="center">
 <img src="./img/tran_sin_circ.png" width="400">
@@ -456,7 +492,7 @@ Some remarks before going ahed:
 * `V1 1 0 sin(0 325 50 0 0 -18)` is the sine wave v(t) represented in the figure above
 * Since `L1`  is declared without initial condition it will be automatically considered zero
 * `.tran 1e-4 600e-3` means that the transient is analyzed from zero to 600 millisecond with time step 0.1 millisecond
-* `.plot v(V1) i(L1)` will say to SpicePy that we want the plot of source voltage `v(t)` and the current in `L1`.
+* `.plot v(V1) i(L1)` will say to SpicePy that we want the plot of source voltage `v1(t)` and the current in `L1`.
 
 The same code presented above for the 1st order circuit provides the following result:
 
