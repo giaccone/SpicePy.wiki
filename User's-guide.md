@@ -12,10 +12,10 @@ In a netlist every component is defined as:
 
 where:
 
-* `<label><X>` is the `label` of the component and `X` is an identification number
-* `<node+>` is one node to which the component is connected. The sign `+` indicates that it is conventionally the positive node
-* `<node->` is one node to which the component is connected. The sign `-` indicates that it is conventionally the negative node
-* `<value>` is the value of the component
+* `<label><X>` is the `label` of the component and `X` is an identification number,
+* `<node+>` is one node to which the component is connected. The sign `+` indicates that it is conventionally the positive node. It can be either a number or a letter,
+* `<node->` is one node to which the component is connected. The sign `-` indicates that it is conventionally the negative node.  It can be either a number or a letter,
+* `<value>` is the value of the component,
 * `<other optional information>` can be, for example, initial conditions for dynamic components of the phase of a generator to be used in AC problems
 
 To give an example, a 5.6 ohm resistor caller `R3` connected between nodes 1 and 5 is described in the netlist by:
@@ -28,9 +28,9 @@ R3  1  5  5.6
 The analysis is defined using standard SPICE simulation commands. The simulation command have to be included at the end (last line) of the netlist.
 Right now SpicePy supports three kind of simulation:
 
-* *Operating point analysis*: used to solve direct current (DC) networks and also to compute the initial conditions of circuits including dynamic componets
-* *AC analysis*: used to solve AC network in frequency domanin
-* *Transient analysis*: used to solve network in time domain
+* *Operating point analysis*: used to solve direct current (DC) networks and also to compute the initial conditions of circuits including dynamic components,
+* *AC analysis*: used to solve AC network in frequency domain,
+* *Transient analysis*: used to solve network in time domain.
 
 ### Operating point analysis
 To perform an operating point analysis it is sufficient to add at the end of the netlist the following simulation command:
@@ -54,18 +54,35 @@ where:
 	* `dec` for a logarithmic sweep (by decades) with `n` points between frequencies `f1` and `f2 (> f1)`
 	* `oct` for a logarithmic sweep (by octaves) with `n` points between frequencies `f1` and `f2 (> f1)`
 
-**Right now** SpicePy only supports a single frequency simulation using the following notation:
+SpicePy supports:
+
+* single-frequency simulation using the following notation: `.ac  lin  1  f  f`
+
+* multi-frequency simulation using the general notation `.ac  type  n  f1  f2`
+
+
+In the case of multi-frequency simulations, it is better to plot (rather than print) the results. Therefore, there is another command that must be included in the network to specify **transfer functions**. Defining a transfer function makes it possible to plot it bode diagram later (as shown in the examples).
 
 ```
-.ac  lin  1  f  f
+.tf var1(<label><X>) var2(<label><X>) ... varN-1(<label><X>) varN(<label><X>)
 ```
+
+where:
+
+* `.tf` indicates the intention to define a transfer function
+* `var1(<label><X>) var2(<label><X>)` defines the transfer function: `var1(<label><X>)/var2(<label><X>)`
+* `varN-1(<label><X>) varN(<label><X>)` defines the transfer function: `varN-1(<label><X>)/varN(<label><X>)`
+
+It goes without saying that the number of variables after `.tf` must be even. Finally, variables can be either voltages (e.g. `v(R1)`) or current (e.g. `i(L3)`).
+
+
 
 ### Transient analysis
 
 The transient analysis is defined by the following simulation command:
 
 ```
-.tran step  tend
+.tran  step  tend
 ```
 
 where:

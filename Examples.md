@@ -1,6 +1,6 @@
 # Learning by means of examples
 
-In this document one example for each type of analysis is given. Working codes of the presented examples are included in the SpicePy repo (folder demo). All those interested only in the examples can download them [here](https://github.com/giaccone/SpicePy/tree/master/demo).
+In this document some examples for each type of analysis is given. Working codes of the presented examples are included in the SpicePy repo (folder demo). All those interested only in the examples can download them [here](https://github.com/giaccone/SpicePy/tree/master/demo).
 
 ## DC network
 Let us consider the network in the following figure,
@@ -161,11 +161,11 @@ The above code is equivalent to:
 0.0
 ```
 
-
-
 **Please note** that in SpicePy all two-terminals are analyzed using *passive sign convention*.
 
 ## AC analysis
+
+### Single frequency analysis
 
 Let us consider the network in the following figure,
 
@@ -178,7 +178,7 @@ the *AC analysis* provides the solution at sinusoidal steady-state. Please note 
 The circuit can be described by the file `network.net` including the following lines:
 
 ```
-* Example of operating AC analysis
+* Example of AC analysis
 V1 1 0 10
 R1 2 1 2 
 R2 2 0 2 
@@ -187,10 +187,14 @@ R4 2 3 10
 I5 3 2 2 90
 L4 3 0 1e-3
 
-* At the moment only single-frequency analysis are supported
+* the following command is used
+* for a single frequency analysis
 .ac lin 1 50 50
 ```
-**Please note** for generators with zero phase, the phase value in the netlist can be omitted (as it happens for `V1` in this example).
+**Please note:**
+
+* for generators with zero phase, the phase value in the netlist can be omitted (as it happens for `V1` in this example).
+* the single-frequency analysis is obtained with the instruction `.ac lin npt f1 f2 -->.ac lin 1 50 50`. It is worth stressing that, in a linear space from `f1` to `f2` with one points, the frequency generated is `f1`. For this reason, the last value of this instruction (`f2`) could be set to any value without changing results. However, for the sake of clarity, I highly suggest to set `f1` and `f2` to the same value.
 
 
 The same code to solve the previous networks here provides on the terminal/shell the following result is obtained:
@@ -271,6 +275,133 @@ p(I5) =     8.8669 VA <   109.5974°
 ----------------------------------------------
 ```
 
+### Low and high pass filter
+
+Let us consider the network in the following figure,
+
+<p align="center">
+<img src="./img/ac_circ_low_high_pass.png" width="250">
+</p>
+
+in this case the *ac analysis* is used to study the frequency behaviour of the network. First of all, with this network one can define a low-pass filter and a high-pass filter. The former is obtained considering the voltage across the capacitor with respect to the voltage source, the latter is obtained considering the voltage across the resistance with respect to the voltage source. In both cases the cut-frequency is `fc = 1 / (2 pi R1 C1) = 159.24 Hz `, therefore, we are going to analyze the frequency response of the network in the range `1 Hz - 2000 Hz`.
+
+The circuit can be described by the file `network.net` including the following lines:
+
+```
+* Example of AC analysis (low and high pass filter)
+V1 A 0 100
+R1 A B 1e3
+C1 B 0 1e-6
+* RC network with fc = 1/(2*pi*R1*C1)= 159.24 Hz
+
+* from 1 Hz to 200 Hz with 50 points per decade
+.ac dec 50 1 2000
+
+* V(C1)/V(V1) --> low pass filter
+* V(R1)/V(V1) --> high pass filter
+.tf v(C1) v(V1) v(R1) v(V1) 
+```
+
+Some remarks before going ahed:
+
+* The phase of `V1` is zero. Hence, it can be omitted providing only the module (100 V),
+* `.ac dec 50 1 2000` refers to a frequency analysis from 1 to 2000 Hz with 50 points per decade,
+* the command `.tf v(C1) v(V1) v(R1) v(V1) ` defines two transfer functions which can later be plotted: `v(C1)/v(V1) (low-pass filter)` and `v(R1)/v(V1) (high-pass filter)`
+
+The network can be solved executing the following python code:
+
+```python
+# import SciPy modules
+import netlist as ntl
+from netsolve import net_solve
+
+# read netlist
+net = ntl.Network('network.net')
+
+# compute the circuit solution
+net_solve(net)
+
+# plot bode diagrams
+net.bode()
+```
+
+The script is similar to the previous one. The only difference is that instead of printing results on screen (uncomfortable in this case), they are plotted with the instruction `net.bode()` which provides the following bode diagrams:
+
+<p align="center">
+<img src="./img/ac_low_high_pass_bode_0.png" width="400">
+<img src="./img/ac_low_high_pass_bode_1.png" width="400">
+</p>
+
+The default behaviour of `net.bode()` provides magnitude **not** in dB and phase in deg. To have the magnitude in dB one have to use the following instruction:
+
+```python
+net.bode(decibel=True)
+```
+
+In this case we have:
+
+<p align="center">
+<img src="./img/ac_low_high_pass_bode_dB_0.png" width="400">
+<img src="./img/ac_low_high_pass_bode_dB_1.png" width="400">
+</p>
+
+All the above figures can be saved to a png file seting also the dpi using this instruction:
+
+```python
+net.bode(to_file=True,filename='name_of_my_file.png',dpi_value=300)
+# (decibel=True for magnitude in dB)
+```
+
+### Band-pass filter
+
+Let us consider the network in the following figure,
+
+<p align="center">
+<img src="./img/ac_circ_band_pass.png" width="300">
+</p>
+
+by considering the voltage across the resistor with reference to to voltage source we have a band pass filter. The resonance frequency of the circuit is `fc = 1 / (2 pi sqrt(L1 C1)) = 5032.92 Hz `. We are going to analyze the frequency response of the network in the range `50 Hz - 500 kHz`.
+
+The circuit can be described by the file `network.net` including the following lines:
+
+```
+* Example of AC analysis (band pass filter)
+V1 A 0 100
+L1 A B 1e-3
+C1 B C 1e-6
+R1 C 0 1e3
+
+* RC network with fc = 1/(2*pi*sqrt(L1*C1))= 5032.92 Hz
+
+* from 1 Hz to 200 Hz with 50 points per decade
+.ac dec 50 50 500000
+
+* V(R1)/V(V1) --> band pass filter
+.tf v(R1) v(V1) 
+```
+
+Some remarks before going ahed:
+
+* `.ac dec 50 50 500000 ` run a frequency analysis from 50 Hz to 500 kHz with 50 points per decade,
+* the command `.tf v(R1) v(V1) ` defines the transfer functions  `v(R1)/v(V1) (band-pass filter)` which later will be plotted.
+
+The same code used in the previous example provides the following bode diagram.
+
+<p align="center">
+<img src="./img/ac_band_pass_bode.png" width="400">
+</p>
+<p align="center">
+(without dB)
+</p>
+
+<p align="center">
+<img src="./img/ac_band_pass_bode_dB.png" width="400">
+</p>
+<p align="center">
+(with dB)
+</p>
+
+
 ## Transient analysis
 
 ### First order circuit
@@ -322,7 +453,7 @@ The last line of code provides the following plot:
 <img src="./img/tran_plot_1ord.png" width="400">
 </p>
 
-Let us now assume we want to consider an initial condition for the inductor equal to 8 A (this means no current in `R1` at t = 0 s). The netlist must be changed as given below:
+Let us now assume we want to consider an initial condition for the inductor equal to 8 A (this means no current in `R1` at `t = 0 s`). The netlist must be changed as given below:
 
 ```
 * Example of operating transient analysis
