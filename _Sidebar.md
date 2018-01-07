@@ -2,7 +2,7 @@
 
 1. [**User's guide**](https://github.com/giaccone/SpicePy/wiki/User's-guide)
 	* [Netlist](https://github.com/giaccone/SpicePy/wiki/User's-guide#netlist)
-	* [Circuiti solution](https://github.com/giaccone/SpicePy/wiki/User's-guide#circuit-solution-with-spicepy)
+	* [Circuit solution](https://github.com/giaccone/SpicePy/wiki/User's-guide#circuit-solution-with-spicepy)
 2. [**Transient sources**](https://github.com/giaccone/SpicePy/wiki/Transient-sources)
 	* [PWL](https://github.com/giaccone/SpicePy/wiki/Transient-sources#pwl)
 	* [PULSE](https://github.com/giaccone/SpicePy/wiki/Transient-sources#pulse)
