@@ -15,6 +15,7 @@
 	* [AC low-high pass filter](https://github.com/giaccone/SpicePy/wiki/Examples#low-and-high-pass-filter)
 	* [AC band-pass filter](https://github.com/giaccone/SpicePy/wiki/Examples#band-pass-filter)
 	* [First order circuit](https://github.com/giaccone/SpicePy/wiki/Examples#first-order-circuit)
+	* [Second order circuit](https://github.com/giaccone/SpicePy/wiki/Examples#second-order-circuit)
 	* [Transient: `PULSE` (RL)](https://github.com/giaccone/SpicePy/wiki/Examples#transient-input-pulse-rl)
 	* [Transient: `PULSE` (RLC)](https://github.com/giaccone/SpicePy/wiki/Examples#transient-input-pulse-rlc)
 	* [Transient: `SIN`](https://github.com/giaccone/SpicePy/wiki/Examples#transient-input-sin)
