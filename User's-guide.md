@@ -24,6 +24,18 @@ To give an example, a 5.6 ohm resistor caller `R3` connected between nodes 1 and
 R3  1  5  5.6
 ```
 
+### Unit prefix
+
+Every value used to define components and simulation parameters can be associated to a unit-prefix in the following list:
+
+* (`'f = 1e-15'`, `'p = 1e-12'`, `'n  = 1e-9'`, `'u = 1e-6'`, `'m = 1e-3'`, `'k = 1e3'`, `'meg = 1e6'`, `'g = 1e9'`, `'t = 1e-12'`)
+
+To give an example, a 12.26 kohm resistor caller `R5` connected between nodes A and B can be described in the netlist by:
+
+```
+R5  A  B  12.26k
+```
+
 ## Analysis
 The analysis is defined using standard SPICE simulation commands. The simulation command have to be included at the end (last line) of the netlist.
 Right now SpicePy supports three kind of simulation:
