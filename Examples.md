@@ -52,29 +52,29 @@ On the terminal/shell the following result is obtained:
 ==============================================
                branch quantities
 ==============================================
-v(R1) =     1.8750 V
+v(R1) =      1.875 V
 i(R1) =     0.1875 A
 p(R1) =     0.3516 W
 ----------------------------------------------
-v(R2) =    -8.1250 V
-i(R2) =    -1.6250 A
-p(R2) =    13.2031 W
+v(R2) =     -8.125 V
+i(R2) =     -1.625 A
+p(R2) =       13.2 W
 ----------------------------------------------
-v(R3) =     6.8750 V
-i(R3) =     3.4375 A
-p(R3) =    23.6328 W
+v(R3) =      6.875 V
+i(R3) =      3.438 A
+p(R3) =      23.63 W
 ----------------------------------------------
-v(V1) =     5.0000 V
+v(V1) =          5 V
 i(V1) =     0.1875 A
 p(V1) =     0.9375 W
 ----------------------------------------------
-v(V2) =    15.0000 V
-i(V2) =    -3.6250 A
-p(V2) =   -54.3750 W
+v(V2) =         15 V
+i(V2) =     -3.625 A
+p(V2) =     -54.38 W
 ----------------------------------------------
-v(I1) =     8.1250 V
-i(I1) =     2.0000 A
-p(I1) =    16.2500 W
+v(I1) =      8.125 V
+i(I1) =          2 A
+p(I1) =      16.25 W
 ----------------------------------------------
 ```
 
@@ -102,10 +102,10 @@ The circuit can be described by the file `network.net` including the following l
 V1 1 0 10
 R1 2 1 2 
 R2 2 0 2 
-C3 2 3 200e-6 ; capacitors are considered as open circuits
+C3 2 3 200u ; capacitors are considered as open circuits
 R4 2 3 10
 I5 3 2 2
-L4 3 0 1e-3  ; capacitors are considered as short circuits
+L4 3 0 1m  ; capacitors are considered as short circuits
 .op
 ```
 
@@ -115,33 +115,33 @@ The same code to solve the DC network here provides on the terminal/shell the fo
 ==============================================
                branch quantities
 ==============================================
-v(R1) =    -3.6364 V
-i(R1) =    -1.8182 A
-p(R1) =     6.6116 W
+v(R1) =     -3.636 V
+i(R1) =     -1.818 A
+p(R1) =      6.612 W
 ----------------------------------------------
-v(R2) =     6.3636 V
-i(R2) =     3.1818 A
-p(R2) =    20.2479 W
+v(R2) =      6.364 V
+i(R2) =      3.182 A
+p(R2) =      20.25 W
 ----------------------------------------------
-v(R4) =     6.3636 V
+v(R4) =      6.364 V
 i(R4) =     0.6364 A
-p(R4) =     4.0496 W
+p(R4) =       4.05 W
 ----------------------------------------------
-v(L4) =     0.0000 V
-i(L4) =    -1.3636 A
-p(L4) =    -0.0000 W
+v(L4) =          0 V
+i(L4) =     -1.364 A
+p(L4) =         -0 W
 ----------------------------------------------
-v(C3) =     6.3636 V
-i(C3) =     0.0000 A
-p(C3) =     0.0000 W
+v(C3) =      6.364 V
+i(C3) =          0 A
+p(C3) =          0 W
 ----------------------------------------------
-v(V1) =    10.0000 V
-i(V1) =    -1.8182 A
-p(V1) =   -18.1818 W
+v(V1) =         10 V
+i(V1) =     -1.818 A
+p(V1) =     -18.18 W
 ----------------------------------------------
-v(I5) =    -6.3636 V
-i(I5) =     2.0000 A
-p(I5) =   -12.7273 W
+v(I5) =     -6.364 V
+i(I5) =          2 A
+p(I5) =     -12.73 W
 ----------------------------------------------
 ```
 
@@ -182,10 +182,10 @@ The circuit can be described by the file `network.net` including the following l
 V1 1 0 10
 R1 2 1 2 
 R2 2 0 2 
-C3 2 3 200e-6
+C3 2 3 200u
 R4 2 3 10
 I5 3 2 2 90
-L4 3 0 1e-3
+L4 3 0 1m
 
 * the following command is used
 * for a single frequency analysis
@@ -203,33 +203,33 @@ The same code to solve the previous networks here provides on the terminal/shell
 ==============================================
                branch quantities
 ==============================================
-v(R1) = -5.3242+1.5889j V
-i(R1) = -2.6621+0.7944j A
-p(R1) = 15.4360+0.0000j W
+v(R1) = -5.324+1.589j V
+i(R1) = -2.662+0.7944j A
+p(R1) =   15.44+0j W
 ----------------------------------------------
-v(R2) = 4.6758+1.5889j V
-i(R2) = 2.3379+0.7944j A
-p(R2) = 12.1937+0.0000j W
+v(R2) = 4.676+1.589j V
+i(R2) = 2.338+0.7944j A
+p(R2) =   12.19+0j W
 ----------------------------------------------
-v(R4) = 4.1766+1.4870j V
+v(R4) = 4.177+1.487j V
 i(R4) = 0.4177+0.1487j A
-p(R4) = 1.9655+0.0000j W
+p(R4) =   1.966+0j W
 ----------------------------------------------
 v(L4) = 0.4992+0.1019j V
-i(L4) = 0.3242-1.5889j A
-p(L4) = 0.0000+0.8261j var
+i(L4) = 0.3242-1.589j A
+p(L4) =  0+0.8261j var
 ----------------------------------------------
-v(C3) = 4.1766+1.4870j V
-i(C3) = -0.0934+0.2624j A
-p(C3) = 0.0000-1.2350j var
+v(C3) = 4.177+1.487j V
+i(C3) = -0.09343+0.2624j A
+p(C3) =   0-1.235j var
 ----------------------------------------------
-v(V1) = 10.0000+0.0000j V
-i(V1) = -2.6621+0.7944j A
-p(V1) = -26.6211-7.9444j VA
+v(V1) =      10+0j V
+i(V1) = -2.662+0.7944j A
+p(V1) = -26.62-7.944j VA
 ----------------------------------------------
-v(I5) = -4.1766-1.4870j V
-i(I5) = 0.0000+2.0000j A
-p(I5) = -2.9740+8.3532j VA
+v(I5) = -4.177-1.487j V
+i(I5) = 1.225e-16+2j A
+p(I5) = -2.974+8.353j VA
 ----------------------------------------------
 ```
 
@@ -245,33 +245,33 @@ This command provides the following result:
 ==============================================
                branch quantities
 ==============================================
-v(R1) =     5.5563 V <   163.3837°
-i(R1) =     2.7781 A <   163.3837°
-p(R1) =    15.4360 W <     0.0000°
+v(R1) =      5.556 V <      163.4°
+i(R1) =      2.778 A <      163.4°
+p(R1) =      15.44 W <          0°
 ----------------------------------------------
-v(R2) =     4.9384 V <    18.7683°
-i(R2) =     2.4692 A <    18.7683°
-p(R2) =    12.1937 W <     0.0000°
+v(R2) =      4.938 V <      18.77°
+i(R2) =      2.469 A <      18.77°
+p(R2) =      12.19 W <          0°
 ----------------------------------------------
-v(R4) =     4.4334 V <    19.5974°
-i(R4) =     0.4433 A <    19.5974°
-p(R4) =     1.9655 W <     0.0000°
+v(R4) =      4.433 V <       19.6°
+i(R4) =     0.4433 A <       19.6°
+p(R4) =      1.966 W <          0°
 ----------------------------------------------
-v(L4) =     0.5094 V <    11.5336°
-i(L4) =     1.6216 A <   -78.4664°
-p(L4) =     0.8261 var <    90.0000°
+v(L4) =     0.5094 V <      11.53°
+i(L4) =      1.622 A <     -78.47°
+p(L4) =     0.8261 var <         90°
 ----------------------------------------------
-v(C3) =     4.4334 V <    19.5974°
-i(C3) =     0.2786 A <   109.5974°
-p(C3) =     1.2350 var <   -90.0000°
+v(C3) =      4.433 V <       19.6°
+i(C3) =     0.2786 A <      109.6°
+p(C3) =      1.235 var <        -90°
 ----------------------------------------------
-v(V1) =    10.0000 V <     0.0000°
-i(V1) =     2.7781 A <   163.3837°
-p(V1) =    27.7813 VA <  -163.3837°
+v(V1) =         10 V <          0°
+i(V1) =      2.778 A <      163.4°
+p(V1) =      27.78 VA <     -163.4°
 ----------------------------------------------
-v(I5) =     4.4334 V <  -160.4026°
-i(I5) =     2.0000 A <    90.0000°
-p(I5) =     8.8669 VA <   109.5974°
+v(I5) =      4.433 V <     -160.4°
+i(I5) =          2 A <         90°
+p(I5) =      8.867 VA <      109.6°
 ----------------------------------------------
 ```
 
@@ -290,12 +290,12 @@ The circuit can be described by the file `network.net` including the following l
 ```
 * Example of AC analysis (low and high pass filter)
 V1 A 0 100
-R1 A B 1e3
-C1 B 0 1e-6
+R1 A B 1k
+C1 B 0 1u
 * RC network with fc = 1/(2*pi*R1*C1)= 159.24 Hz
 
 * from 1 Hz to 200 Hz with 50 points per decade
-.ac dec 50 1 2000
+.ac dec 50 1 2k
 
 * V(C1)/V(V1) --> low pass filter
 * V(R1)/V(V1) --> high pass filter
@@ -305,7 +305,7 @@ C1 B 0 1e-6
 Some remarks before going ahed:
 
 * The phase of `V1` is zero. Hence, it can be omitted providing only the module (100 V),
-* `.ac dec 50 1 2000` refers to a frequency analysis from 1 to 2000 Hz with 50 points per decade,
+* `.ac dec 50 1 2k` refers to a frequency analysis from 1 to 2000 Hz with 50 points per decade,
 * the command `.tf v(C1) v(V1) v(R1) v(V1) ` defines two transfer functions which can later be plotted: `v(C1)/v(V1) (low-pass filter)` and `v(R1)/v(V1) (high-pass filter)`
 
 The network can be solved executing the following python code:
@@ -367,14 +367,14 @@ The circuit can be described by the file `network.net` including the following l
 ```
 * Example of AC analysis (band pass filter)
 V1 A 0 100
-L1 A B 1e-3
-C1 B C 1e-6
-R1 C 0 1e3
+L1 A B 1m
+C1 B C 1u
+R1 C 0 1k
 
 * RC network with fc = 1/(2*pi*sqrt(L1*C1))= 5032.92 Hz
 
 * from 1 Hz to 200 Hz with 50 points per decade
-.ac dec 50 50 500000
+.ac dec 50 50 500k
 
 * V(R1)/V(V1) --> band pass filter
 .tf v(R1) v(V1) 
@@ -382,7 +382,7 @@ R1 C 0 1e3
 
 Some remarks before going ahed:
 
-* `.ac dec 50 50 500000 ` run a frequency analysis from 50 Hz to 500 kHz with 50 points per decade,
+* `.ac dec 50 50 500k ` run a frequency analysis from 50 Hz to 500 kHz with 50 points per decade,
 * the command `.tf v(R1) v(V1) ` defines the transfer functions  `v(R1)/v(V1) (band-pass filter)` which later will be plotted.
 
 The same code used in the previous example provides the following bode diagram.
@@ -415,19 +415,19 @@ Let us analyse the circuit with only one dynamic component shown below:
 The circuit can be described by the file `network.net` including the following lines:
 
 ```
-* Example of operating transient analysis
+* Example of transient analysis
 I1 0 1 8
 R1 1 0 5
 R2 1 2 5
-L1 2 0 2e-3
-.tran 1e-6 1.2e-3
+L1 2 0 2m
+.tran 1u 1.2m
 .plot v(L1) i(L1) v(R1) i(R1)
 ```
 
 Some remarks before going ahed:
 
 * Since `L1`  is declared without initial condition it will be automatically considered zero
-* `.tran 1e-6 1.2e-3` means that the transient is analyzed from zero to 1.2 millisecond with time step 1 microsecond
+* `.tran 1u 1.2m` means that the transient is analyzed from zero to 1.2 millisecond with time step 1 microsecond
 * `.plot v(L1) i(L1) v(R1) i(R1)` will say to SpicePy that we want the plot of the voltage and current related to `L1` and `R1`
 
 The network can be solved executing the following python code:
@@ -456,12 +456,12 @@ The last line of code provides the following plot:
 Let us now assume we want to consider an initial condition for the inductor equal to 8 A (this means no current in `R1` at `t = 0 s`). The netlist must be changed as given below:
 
 ```
-* Example of operating transient analysis
+* Example of transient analysis
 I1 0 1 8
 R1 1 0 5
 R2 1 2 5
-L1 2 0 2e-3 ic=8 ; inductors with initial condition
-.tran 1e-6 1.2e-3
+L1 2 0 2m ic=8 ; inductors with initial condition
+.tran 1u 1.2m
 .plot v(L1) i(L1) v(R1) i(R1)
 ```
 
@@ -484,19 +484,19 @@ Let us analyse the RLC circuit supplied by a constant voltage generator through 
 The circuit can be described by the file `network.net` including the following lines:
 
 ```
-* Example of operating transient analysis
+* Example of transient analysis
 V1 1 0 10
 R1 1 2 10
-L1 2 3 1e-3
-C1 3 0 1e-6
-.tran 1e-6 1e-3
+L1 2 3 1m
+C1 3 0 1u
+.tran 1u 1m
 .plot v(C1) v(L1) i(L1) v(2) v(1,2)
 ```
 
 Some remarks before going ahed:
 
 * Since `L1` and `C1` are declared without initial condition it will be automatically considered zero
-* `.tran 1e-6 1e-3` means that the transient is analyzed from zero to 1 millisecond with time step 1 microsecond
+* `.tran 1u 1m` means that the transient is analyzed from zero to 1 millisecond with time step 1 microsecond
 * `.plot v(C1) v(L1) i(L1) v(2) v(1,2)` will say to SpicePy that we want the plot of the voltage across `C1` and `L1` and the current in `L1` (that is equal to the current in all the other components because of the series connection among them). Furthermore `v(2)` is the voltage between node 2 and 0 and `v(1,2)` is the voltage between node 1 and 2.
 
 The same code presented above for the 1st order circuit provides the following result:
@@ -508,12 +508,12 @@ The same code presented above for the 1st order circuit provides the following r
 Let us now assume we want to consider an initial condition for the capacitor equal to - 10 V. The netlist must be changed as given below:
 
 ```
-* Example of operating transient analysis
+* Example of transient analysis
 V1 1 0 10
 R1 1 2 10
-L1 2 3 1e-3        ; no initial condition is equivalent to ic=0
-C1 3 0 1e-6 ic=-10 ; capacitor with initial condition
-.tran 1e-6 1e-3
+L1 2 3 1m        ; no initial condition is equivalent to ic=0
+C1 3 0 1u ic=-10 ; capacitor with initial condition
+.tran 1u 1m
 .plot v(C1) v(L1) i(L1) v(2) v(1,2)
 ```
 
@@ -542,18 +542,19 @@ The circuit can be described by the file `network.net` including the following l
 
 ```
 * Example of PULSE source
-I1 0 1 pulse(-5 5 0 1e-5 1e-5 2.5e-3 5e-3)
+I1 0 1 pulse(-5 5 0 10u 10u 2.5m 5m)
 R1 1 0 2
-L1 1 0 1e-3
-.tran 1e-5 15e-3
+L1 1 0 1m
+.tran 10u 15m
 .plot i(I1) i(L1)
+.end
 ```
 
 Some remarks before going ahed:
 
-* `I1 0 1 pulse(-5 5 0 1e-5 1e-5 2.5e-3 5e-3)` is the square periodic waveform `a(t)` represented in the figure above
+* `I1 0 1 pulse(-5 5 0 10u 10u 2.5m 5m)` is the square periodic waveform `a(t)` represented in the figure above
 * Since `L1`  is declared without initial condition it will be automatically considered zero
-* `.tran 1e-5 15e-3` means that the transient is analyzed from zero to 15 millisecond with time step 10 microsecond
+* `.tran 10u 15m` means that the transient is analyzed from zero to 15 millisecond with time step 10 microsecond
 * `.plot i(I1) i(L1)` will say to SpicePy that we want the plot of source current `a(t)` and the current in `L1`.
 
 
@@ -577,19 +578,19 @@ The circuit can be described by the file `network.net` including the following l
 
 ```
 * Example of pulse source
-V1 A 0 pulse(-1 1 0 0.005e-6 0.005e-6 10e-6 20e-6)
-R1 A B 500e-3
-L1 B C 1e-6
-C1 C 0 25.33e-9
-.tran 0.005e-6 30e-6
+V1 A 0 pulse(-1 1 0 5n 5n 10u 20u)
+R1 A B 500m
+L1 B C 1u
+C1 C 0 25.33n
+.tran 5n 30u
 .plot v(A) v(C)
 ```
 
 Some remarks before going ahed:
 
-* `V1 A 0 pulse(-1 1 0 0.005e-6 0.005e-6 10e-6 20e-6)` is the square periodic waveform `v(t)` represented in the figure above
+* `V1 A 0 pulse(-1 1 0 5n 5n 10u 20u)` is the square periodic waveform `v(t)` represented in the figure above
 * Since `L1`  is declared without initial condition it will be automatically considered zero
-* `.tran 0.005e-6 30e-6` means that the transient is analyzed from zero to 30 microsecond with time step 5 nanosecond
+* `.tran 5n 30u` means that the transient is analyzed from zero to 30 microsecond with time step 5 nanosecond
 * `.plot v(A) v(C)` will say to SpicePy that we want the plot the potential at `A` and `C`. These potentials correspond to the source voltage and the voltage across the capacitor `C1`.
 
 
@@ -612,17 +613,18 @@ The circuit can be described by the file `network.net` including the following l
 ```
 * Example of SIN source
 V1 1 0 sin(0 325 50 0 0 -18)
-R1 1 2 25e-3
-L1 2 0 1e-3
-.tran 1e-4 600e-3
+R1 1 2 25m
+L1 2 0 1m
+.tran 100u 600m
 .plot v(V1) i(L1)
+.end
 ```
 
 Some remarks before going ahed:
 
 * `V1 1 0 sin(0 325 50 0 0 -18)` is the sine wave v(t) represented in the figure above
 * Since `L1`  is declared without initial condition it will be automatically considered zero
-* `.tran 1e-4 600e-3` means that the transient is analyzed from zero to 600 millisecond with time step 0.1 millisecond
+* `.tran 100u 600m` means that the transient is analyzed from zero to 600 millisecond with time step 100 microsecond
 * `.plot v(V1) i(L1)` will say to SpicePy that we want the plot of source voltage `v1(t)` and the current in `L1`.
 
 The same code presented above for the 1st order circuit provides the following result:
