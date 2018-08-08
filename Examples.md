@@ -109,7 +109,7 @@ L4 3 0 1m  ; capacitors are considered as short circuits
 .op
 ```
 
-The same code to solve the DC network here provides on the terminal/shell the following result is obtained:
+The same code to solve the [DC network](https://github.com/giaccone/SpicePy/wiki/Examples#dc-network) here provides on the terminal/shell the following result is obtained:
 
 ```bash
 ==============================================
@@ -499,7 +499,7 @@ Some remarks before going ahed:
 * `.tran 1u 1m` means that the transient is analyzed from zero to 1 millisecond with time step 1 microsecond
 * `.plot v(C1) v(L1) i(L1) v(2) v(1,2)` will say to SpicePy that we want the plot of the voltage across `C1` and `L1` and the current in `L1` (that is equal to the current in all the other components because of the series connection among them). Furthermore `v(2)` is the voltage between node 2 and 0 and `v(1,2)` is the voltage between node 1 and 2.
 
-The same code presented above for the 1st order circuit provides the following result:
+The same code presented above for the [1st order](https://github.com/giaccone/SpicePy/wiki/Examples#first-order-circuit) circuit provides the following result:
 
 <p align="center">
 <img src="./img/tran_plot_2ord.png" width="400">
@@ -558,7 +558,7 @@ Some remarks before going ahed:
 * `.plot i(I1) i(L1)` will say to SpicePy that we want the plot of source current `a(t)` and the current in `L1`.
 
 
-The same code presented above for the 1st order circuit provides the following result:
+The same code presented above for the [1st order](https://github.com/giaccone/SpicePy/wiki/Examples#first-order-circuit) circuit provides the following result:
 
 <p align="center">
 <img src="./img/tran_pulse_plot.png" width="400">
@@ -594,7 +594,7 @@ Some remarks before going ahed:
 * `.plot v(A) v(C)` will say to SpicePy that we want the plot the potential at `A` and `C`. These potentials correspond to the source voltage and the voltage across the capacitor `C1`.
 
 
-The same code presented above for the 1st order circuit provides the following result:
+The same code presented above for the [1st order](https://github.com/giaccone/SpicePy/wiki/Examples#first-order-circuit) circuit provides the following result:
 
 <p align="center">
 <img src="./img/tran_pulse2_plot.png" width="400">
@@ -627,14 +627,129 @@ Some remarks before going ahed:
 * `.tran 100u 600m` means that the transient is analyzed from zero to 600 millisecond with time step 100 microsecond
 * `.plot v(V1) i(L1)` will say to SpicePy that we want the plot of source voltage `v1(t)` and the current in `L1`.
 
-The same code presented above for the 1st order circuit provides the following result:
+The same code presented above for the [1st order](https://github.com/giaccone/SpicePy/wiki/Examples#first-order-circuit) circuit provides the following result:
 
 <p align="center">
 <img src="./img/tran_sin_plot.png" width="400">
 </p>
 
+### Controlled sources: `VCVS and CCCS`
 
+Let us analyse the following circuit including two controlled sources:
 
+* one voltage controlled voltage source (VCVS)
+* one current controlled current source (CCCS)
 
+<p align="center">
+<img src="./img/VCVS_and_CCCS_circ.png" width="350">
+</p>
 
+The circuit can be described by the file `network.net` including the following lines:
 
+```
+* VCVS and CCCS
+F1 A 0 E1 3
+E1 B 0 A 0 2
+R1 B A 2
+I1 0 A 8
+.op
+```
+
+One remark before going ahed:
+
+* current-controlled sources require a voltage source to sense the control current. All kinds of voltage sources can be used. In this example the VCVS is used
+
+The same code to solve the [DC network](https://github.com/giaccone/SpicePy/wiki/Examples#dc-network) here provides on the terminal/shell the following result is obtained:
+
+```bash
+==============================================
+               branch quantities
+==============================================
+v(R1) =         -4 V
+i(R1) =         -2 A
+p(R1) =          8 W
+----------------------------------------------
+v(I1) =          4 V
+i(I1) =          8 A
+p(I1) =         32 W
+----------------------------------------------
+v(E1) =         -8 V
+i(E1) =          2 A
+p(E1) =        -16 W
+----------------------------------------------
+v(F1) =         -4 V
+i(F1) =          6 A
+p(F1) =        -24 W
+----------------------------------------------
+```
+
+### Controlled sources: `VCCS and CCVS`
+
+Let us analyse the following circuit including two controlled sources:
+
+* one voltage controlled current source (VCCS)
+* one current controlled voltage source (CCVS)
+
+<p align="center">
+<img src="./img/VCCS_and_CCVS_circ.png" width="500">
+</p>
+
+The circuit can be described by the file `network.net` including the following lines:
+
+```
+* VCCS and CCVS
+V1 A 0 10
+R2 B C 5
+G1 C B A B 2.6
+R1 B A 1
+R3 C 0 1
+H1 D 0 V1 3
+R4 E D 2
+R5 E 0 4
+I1 0 E 4.5
+.op
+```
+
+The same code to solve the [DC network](https://github.com/giaccone/SpicePy/wiki/Examples#dc-network) here provides on the terminal/shell the following result is obtained:
+
+```bash
+==============================================
+               branch quantities
+==============================================
+v(R1) =       -0.5 V
+i(R1) =       -0.5 A
+p(R1) =       0.25 W
+----------------------------------------------
+v(R2) =          9 V
+i(R2) =        1.8 A
+p(R2) =       16.2 W
+----------------------------------------------
+v(R3) =        0.5 V
+i(R3) =        0.5 A
+p(R3) =       0.25 W
+----------------------------------------------
+v(R4) =        6.5 V
+i(R4) =       3.25 A
+p(R4) =      21.12 W
+----------------------------------------------
+v(R5) =          5 V
+i(R5) =       1.25 A
+p(R5) =       6.25 W
+----------------------------------------------
+v(V1) =         10 V
+i(V1) =       -0.5 A
+p(V1) =         -5 W
+----------------------------------------------
+v(I1) =         -5 V
+i(I1) =        4.5 A
+p(I1) =      -22.5 W
+----------------------------------------------
+v(G1) =         -9 V
+i(G1) =        1.3 A
+p(G1) =      -11.7 W
+----------------------------------------------
+v(H1) =       -1.5 V
+i(H1) =       3.25 A
+p(H1) =     -4.875 W
+----------------------------------------------
+```
