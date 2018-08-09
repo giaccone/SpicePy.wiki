@@ -635,10 +635,40 @@ The same code presented above for the [1st order](https://github.com/giaccone/Sp
 
 ### Controlled sources: `VCVS and CCCS`
 
-Let us analyse the following circuit including two controlled sources:
+The folowing controlled sources are included in this example:
 
 * one voltage controlled voltage source (VCVS)
 * one current controlled current source (CCCS)
+
+`VCVSs` are described in the netlist by the letter `E` with the following notation:
+
+```
+E<X>  <node+>  <node->  <nodeC+>  <nodeC->  <value>
+```
+where:
+
+* in `E<X>`, `X` is an identification number,
+* `<node+>` is one node to which the component is connected. The sign `+` indicates that it is conventionally the positive node. It can be either a number or a letter,
+* `<node->` is one node to which the component is connected. The sign `-` indicates that it is conventionally the negative node.  It can be either a number or a letter,
+* `<nodeC+>` is the conventionally positive control node. It can be either a number or a letter,
+* `<nodeC->` is the conventionally negative control node. It can be either a number or a letter,
+* `<value>` is the voltage gain
+
+`CCCSs` are described in the netlist by the letter `F` with the following notation:
+
+```
+F<X>  <node+>  <node->  <vname>  <value>
+```
+where:
+
+* in `F<X>`, `X` is an identification number,
+* `<node+>` is one node to which the component is connected. The sign `+` indicates that it is conventionally the positive node. It can be either a number or a letter,
+* `<node->` is one node to which the component is connected. The sign `-` indicates that it is conventionally the negative node.  It can be either a number or a letter,
+* `<vname>` is the name of a voltage source through which the controlling current flows.
+* `<value>` is the current gain
+
+
+Let us analyse the following circuit including two controlled sources:
 
 <p align="center">
 <img src="./img/VCVS_and_CCCS_circ.png" width="350">
@@ -685,10 +715,40 @@ p(F1) =        -24 W
 
 ### Controlled sources: `VCCS and CCVS`
 
-Let us analyse the following circuit including two controlled sources:
+The folowing controlled sources are included in this example:
 
 * one voltage controlled current source (VCCS)
 * one current controlled voltage source (CCVS)
+
+`VCCSs` are described in the netlist by the letter `G` with the following notation:
+
+```
+G<X>  <node+>  <node->  <nodeC+>  <nodeC->  <value>
+```
+where:
+
+* in `G<X>`, `X` is an identification number,
+* `<node+>` is one node to which the component is connected. The sign `+` indicates that it is conventionally the positive node. It can be either a number or a letter,
+* `<node->` is one node to which the component is connected. The sign `-` indicates that it is conventionally the negative node.  It can be either a number or a letter,
+* `<nodeC+>` is the conventionally positive control node. It can be either a number or a letter,
+* `<nodeC->` is the conventionally negative control node. It can be either a number or a letter,
+* `<value>` is the transconductance (siemens)
+
+`CCVSs` are described in the netlist by the letter `H` with the following notation:
+
+```
+H<X>  <node+>  <node->  <vname>   <value>
+```
+where:
+
+* in `H<X>`, `X` is an identification number,
+* `<node+>` is one node to which the component is connected. The sign `+` indicates that it is conventionally the positive node. It can be either a number or a letter,
+* `<node->` is one node to which the component is connected. The sign `-` indicates that it is conventionally the negative node.  It can be either a number or a letter,
+* `<vname>` is the name of a voltage source through which the controlling current flows.
+* `<value>` is the transresistance (ohm)
+
+
+Let us analyse the following circuit including two controlled sources:
 
 <p align="center">
 <img src="./img/VCCS_and_CCVS_circ.png" width="500">
