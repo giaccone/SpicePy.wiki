@@ -19,3 +19,5 @@
 	* [Transient: `PULSE` (RL)](https://github.com/giaccone/SpicePy/wiki/Examples#transient-input-pulse-rl)
 	* [Transient: `PULSE` (RLC)](https://github.com/giaccone/SpicePy/wiki/Examples#transient-input-pulse-rlc)
 	* [Transient: `SIN`](https://github.com/giaccone/SpicePy/wiki/Examples#transient-input-sin)
+	* [Controlled sources: `VCVS` and `CCCS`](https://github.com/giaccone/SpicePy/wiki/Examples#controlled-sources-vcvs-and-cccs)
+	* [Controlled sources: `VCCS` and `CCVS`](https://github.com/giaccone/SpicePy/wiki/Examples#controlled-sources-vccs-and-ccvs)

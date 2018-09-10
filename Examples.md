@@ -751,7 +751,7 @@ where:
 Let us analyse the following circuit including two controlled sources:
 
 <p align="center">
-<img src="./img/VCCS_and_CCVS_circ.png" width="500">
+<img src="./img/VCCS_and_CCVS_circ.png" width="650">
 </p>
 
 The circuit can be described by the file `network.net` including the following lines:
