@@ -28,8 +28,8 @@ The network can be solved executing the following python code:
 
 ```python
 # import SciPy modules
-import netlist as ntl
-from netsolve import net_solve
+import spicepy.netlist as ntl
+from spicepy.netsolve import net_solve
 
 # read netlist
 net = ntl.Network('network.net')
@@ -312,8 +312,8 @@ The network can be solved executing the following python code:
 
 ```python
 # import SciPy modules
-import netlist as ntl
-from netsolve import net_solve
+import spicepy.netlist as ntl
+from spicepy.netsolve import net_solve
 
 # read netlist
 net = ntl.Network('network.net')
@@ -434,8 +434,8 @@ The network can be solved executing the following python code:
 
 ```python
 # import SciPy modules
-import netlist as ntl
-from netsolve import net_solve
+import spicepy.netlist as ntl
+from spicepy.netsolve import net_solve
 
 # read netlist
 net = ntl.Network('network.net')
